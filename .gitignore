@@ -1,0 +1,22 @@
+# Secrets
+.env
+*.env
+application-local.properties
+
+# Java
+target/
+
+# React
+node_modules/
+build/
+dist/
+
+# Python
+.venv/
+venv/
+__pycache__/
+
+# Resumes
+sample-data/**/*.pdf
+sample-data/**/*.docx
+uploads/
