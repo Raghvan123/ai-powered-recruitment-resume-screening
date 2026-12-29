@@ -25,4 +25,11 @@ public class Job {
     public String getTitle() { return title; }
     public String getDescription() { return description; }
     public String getStatus() { return status; }
+
+    public void update(String title, String description) {
+    this.title = title;
+    this.description = description;
+}
+
+    public void close() { this.status = "CLOSED"; }
 }
