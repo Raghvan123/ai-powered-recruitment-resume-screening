@@ -2,6 +2,7 @@ package com.recruitment.backend;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import java.security.Principal;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -20,6 +21,11 @@ public class RecruiterController {
 
     public RecruiterController(RecruiterRepository repository) {
         this.repository = repository;
+    }
+
+    @GetMapping("/me")
+    public String me(Principal principal) {
+        return "Logged in as " + principal.getName();
     }
 
     @PostMapping("/register")
