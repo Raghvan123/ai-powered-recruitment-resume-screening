@@ -4,7 +4,8 @@ import docx
 import pymupdf
 from sections import find_sections
 from fastapi import FastAPI, HTTPException, UploadFile
-from skills import find_skills
+from skills import find_job_skills, find_skills
+from pydantic import BaseModel
 
 app = FastAPI(title="Resume AI Service")
 
@@ -50,3 +51,11 @@ def extract(file: UploadFile):
         "skills": find_skills(text),
         "sections": find_sections(text),
     }
+
+class JobText(BaseModel):
+    description: str
+
+
+@app.post("/job-skills")
+def job_skills(job: JobText):
+    return find_job_skills(job.description)
