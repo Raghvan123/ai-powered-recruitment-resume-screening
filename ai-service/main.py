@@ -1,7 +1,24 @@
+import io
+
+import docx
 import pymupdf
 from fastapi import FastAPI, HTTPException, UploadFile
 
 app = FastAPI(title="Resume AI Service")
+
+
+def read_pdf(data):
+    with pymupdf.open(stream=data, filetype="pdf") as document:
+        return "\n".join(page.get_text() for page in document)
+
+
+def read_docx(data):
+    document = docx.Document(io.BytesIO(data))
+    lines = [p.text for p in document.paragraphs]
+    for table in document.tables:
+        for row in table.rows:
+            lines.extend(cell.text for cell in row.cells)
+    return "\n".join(lines)
 
 
 @app.get("/health")
@@ -11,13 +28,19 @@ def health():
 
 @app.post("/extract")
 def extract(file: UploadFile):
-    data = file.file.read()
+    name = (file.filename or "").lower()
+    if name.endswith(".pdf"):
+        reader = read_pdf
+    elif name.endswith(".docx"):
+        reader = read_docx
+    else:
+        raise HTTPException(status_code=400, detail="Only PDF or DOCX is allowed")
+
     try:
-        with pymupdf.open(stream=data, filetype="pdf") as document:
-            text = "\n".join(page.get_text() for page in document).strip()
+        text = reader(file.file.read()).strip()
     except Exception:
-        raise HTTPException(status_code=400, detail="Could not read the PDF")
+        raise HTTPException(status_code=400, detail="Could not read the file")
 
     if not text:
-        raise HTTPException(status_code=422, detail="No text found in the PDF")
+        raise HTTPException(status_code=422, detail="No text found in the file")
     return {"text": text}
