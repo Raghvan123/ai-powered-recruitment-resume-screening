@@ -1,8 +1,8 @@
 # Human ranking (best to worst)
 
-1. R_
-2. R_
-3. R_
-4. R_
-5. R_
-6. R_
+1. R2
+2. R4
+3. R3
+4. R5
+5. R6
+6. R1
