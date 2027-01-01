@@ -1,0 +1,11 @@
+{
+  "job": "Backend Developer. Java, Spring Boot, MySQL and Git are required. React is preferred. Builds REST APIs.",
+  "resumes": {
+    "R1": "Skills: Python, Machine Learning, NLP, Git. Project: Sentiment analysis of product reviews.",
+    "R2": "Skills: Java, Spring Boot, MySQL, Git, React. Project: Online library with REST APIs. Experience: 1 year backend intern.",
+    "R3": "Skills: HTML, CSS, JavaScript, React, Git. Project: Portfolio website and weather app.",
+    "R4": "Skills: Java, SQL, Git. Project: Console-based banking system.",
+    "R5": "Skills: Java, Spring Boot, MySQL. Project: REST API for hostel management.",
+    "R6": "Skills: Communication, Excel, Marketing. Experience: Sales executive for 2 years."
+  }
+}
