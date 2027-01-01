@@ -3,6 +3,7 @@ import io
 import docx
 import pymupdf
 from fastapi import FastAPI, HTTPException, UploadFile
+from skills import find_skills
 
 app = FastAPI(title="Resume AI Service")
 
@@ -43,4 +44,4 @@ def extract(file: UploadFile):
 
     if not text:
         raise HTTPException(status_code=422, detail="No text found in the file")
-    return {"text": text}
+    return {"text": text, "skills": find_skills(text)}
