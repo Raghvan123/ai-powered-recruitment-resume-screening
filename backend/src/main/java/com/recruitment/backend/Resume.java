@@ -20,4 +20,10 @@ public class Resume {
 
     public Long getId() { return id; }
     public Long getCandidateId() { return candidateId; }
+
+    // new lines for session 23
+    private String extractedText;
+
+    public String filePath() { return filePath; }
+    public void saveText(String text) { this.extractedText = text; }
 }
