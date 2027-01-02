@@ -59,3 +59,15 @@ class JobText(BaseModel):
 @app.post("/job-skills")
 def job_skills(job: JobText):
     return find_job_skills(job.description)
+
+from scoring import score_resume
+
+
+class ScoreRequest(BaseModel):
+    job: str
+    resume: str
+
+
+@app.post("/score")
+def score(request: ScoreRequest):
+    return score_resume(request.job, request.resume)

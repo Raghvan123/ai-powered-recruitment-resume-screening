@@ -26,4 +26,5 @@ public class Resume {
 
     public String filePath() { return filePath; }
     public void saveText(String text) { this.extractedText = text; }
+    public String text() { return extractedText; }
 }
