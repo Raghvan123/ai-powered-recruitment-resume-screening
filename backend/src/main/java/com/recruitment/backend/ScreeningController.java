@@ -59,7 +59,7 @@ public class ScreeningController {
                 BigDecimal.valueOf(score.semantic_score()),
                 BigDecimal.valueOf(score.total_score()),
                 "Matched: " + score.matched() + ". Missing: " + score.missing(),
-                "skills70-minilm30"));
+                "\"skills70-minilm30-chunked"));
         return score;
     }
 }
